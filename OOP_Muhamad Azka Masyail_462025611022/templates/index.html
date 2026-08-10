@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GMAS - Gontor Multimedia Assignment System</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        /* =========================
+           LOGIN
+           ========================= */
+
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #2563eb;
+        }
+
+        .login-box {
+            width: 400px;
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .login-box h1 {
+            text-align: center;
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        .login-box p {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+        }
+
+        /* =========================
+           BUTTON
+           ========================= */
+
+        button,
+        .btn {
+            border: none;
+            background: #2563eb;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 7px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        button:hover,
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-danger {
+            background: #dc2626;
+        }
+
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+
+        .btn-success {
+            background: #16a34a;
+        }
+
+        /* =========================
+           LAYOUT
+           ========================= */
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 240px;
+            background: #1e3a8a;
+            color: white;
+            padding: 25px 15px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .sidebar .role {
+            text-align: center;
+            color: #bfdbfe;
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 5px;
+        }
+
+        .sidebar a:hover {
+            background: #2563eb;
+        }
+
+        .content {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .topbar {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* =========================
+           STATISTICS
+           ========================= */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        .card h3 {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .card h2 {
+            color: #2563eb;
+            font-size: 30px;
+            margin-top: 8px;
+        }
+
+        /* =========================
+           BOX
+           ========================= */
+
+        .box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        .box h2 {
+            margin-bottom: 20px;
+        }
+
+        /* =========================
+           FORM
+           ========================= */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+        }
+
+        .form-button {
+            margin-top: 15px;
+        }
+
+        /* =========================
+           TABLE
+           ========================= */
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        /* =========================
+           STATUS
+           ========================= */
+
+        .status {
+            padding: 5px 9px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .menunggu {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .dikerjakan {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .revisi {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .selesai {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        /* =========================
+           PROGRESS
+           ========================= */
+
+        .progress-box {
+            width: 100px;
+        }
+
+        .progress-box input {
+            width: 70px;
+            padding: 7px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+        }
+
+        /* =========================
+           ALERT
+           ========================= */
+
+        .alert {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+        }
+
+        /* =========================
+           MOBILE
+           ========================= */
+
+        @media (max-width: 900px) {
+
+            .sidebar {
+                width: 180px;
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .content {
+                padding: 15px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     LOGIN
+     ===================================================== -->
+
+{% if page == "login" %}
+
+<div class="login-page">
+
+    <div class="login-box">
+
+        <h1>GMAS</h1>
+
+        <p>
+            Gontor Multimedia Assignment System
+        </p>
+
+        {% if error %}
+
+        <div class="alert">
+            {{ error }}
+        </div>
+
+        {% endif %}
+
+        <form action="/login" method="POST">
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Username"
+                required
+            >
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Password"
+                required
+            >
+
+            <button
+                type="submit"
+                style="width: 100%;"
+            >
+                Login
+            </button>
+
+        </form>
+
+        <br>
+
+        <small>
+
+            Admin: admin / admin<br>
+
+            Koordinator: koordinator / 123<br>
+
+            Anggota Desain: desain / 123
+
+        </small>
+
+    </div>
+
+</div>
+
+
+{% else %}
+
+
+<!-- =====================================================
+     DASHBOARD
+     ===================================================== -->
+
+<div class="layout">
+
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>GMAS</h2>
+
+        <div class="role">
+
+            {{ user.nama }}
+
+            <br>
+
+            <small>
+                {{ user.role }}
+            </small>
+
+        </div>
+
+
+        <a href="/">
+            Dashboard
+        </a>
+
+
+        {% if user.role == "Admin" %}
+
+        <a href="#users">
+            Kelola User
+        </a>
+
+        {% endif %}
+
+
+        {% if user.role == "Coordinator" %}
+
+        <a href="#kegiatan">
+            Kelola Kegiatan
+        </a>
+
+        {% endif %}
+
+
+        {% if user.role == "Member" %}
+
+        <a href="#kegiatan">
+            Tugas Saya
+        </a>
+
+        {% endif %}
+
+
+        <a href="/logout">
+            Logout
+        </a>
+
+    </div>
+
+
+    <!-- CONTENT -->
+
+    <div class="content">
+
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <div>
+
+                <h1>
+                    Dashboard
+                </h1>
+
+                <p>
+                    Gontor Multimedia Assignment System
+                </p>
+
+            </div>
+
+            <div>
+
+                <b>
+                    {{ user.nama }}
+                </b>
+
+                <br>
+
+                <small>
+                    {{ user.divisi }}
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>Total Kegiatan</h3>
+
+                <h2>
+                    {{ total }}
+                </h2>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Menunggu</h3>
+
+                <h2>
+                    {{ menunggu }}
+                </h2>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Dikerjakan</h3>
+
+                <h2>
+                    {{ dikerjakan }}
+                </h2>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Revisi</h3>
+
+                <h2>
+                    {{ revisi }}
+                </h2>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Selesai</h3>
+
+                <h2>
+                    {{ selesai }}
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             ADMIN
+             ================================================= -->
+
+        {% if user.role == "Admin" %}
+
+        <div class="box" id="users">
+
+            <h2>
+                Tambah User
+            </h2>
+
+            <form
+                action="/tambah-user"
+                method="POST"
+            >
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Nama
+                        </label>
+
+                        <input
+                            type="text"
+                            name="nama"
+                            placeholder="Nama user"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Username
+                        </label>
+
+                        <input
+                            type="text"
+                            name="username"
+                            placeholder="Username"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Password
+                        </label>
+
+                        <input
+                            type="text"
+                            name="password"
+                            placeholder="Password"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Role
+                        </label>
+
+                        <select
+                            name="role"
+                            required
+                        >
+
+                            <option value="Admin">
+                                Admin
+                            </option>
+
+                            <option value="Koordinator">
+                                Koordinator
+                            </option>
+
+                            <option value="Anggota">
+                                Anggota
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Divisi
+                        </label>
+
+                        <select name="divisi">
+
+                            {% for division in divisions %}
+
+                            <option value="{{ division }}">
+                                {{ division }}
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="form-button">
+
+                    <button type="submit">
+                        Tambah User
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- DAFTAR USER -->
+
+        <div class="box">
+
+            <h2>
+                Daftar User
+            </h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <tr>
+
+                        <th>No</th>
+                        <th>Nama</th>
+                        <th>Username</th>
+                        <th>Role</th>
+                        <th>Divisi</th>
+                        <th>Aksi</th>
+
+                    </tr>
+
+
+                    {% for u in users %}
+
+                    <tr>
+
+                        <td>
+                            {{ loop.index }}
+                        </td>
+
+                        <td>
+                            {{ u.nama }}
+                        </td>
+
+                        <td>
+                            {{ u.username }}
+                        </td>
+
+                        <td>
+                            {{ u.role }}
+                        </td>
+
+                        <td>
+                            {{ u.divisi }}
+                        </td>
+
+                        <td>
+
+                            {% if u.username != "admin" %}
+
+                            <a
+                                href="/hapus-user/{{ u.username }}"
+                                class="btn btn-danger"
+                                onclick="return confirm('Hapus user ini?')"
+                            >
+                                Hapus
+                            </a>
+
+                            {% else %}
+
+                            <span>
+                                Admin Utama
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </table>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- =================================================
+             KOORDINATOR
+             ================================================= -->
+
+        {% if user.role == "Coordinator" %}
+
+        <div class="box">
+
+            <h2>
+                Tambah Kegiatan
+            </h2>
+
+            <form
+                action="/tambah-kegiatan"
+                method="POST"
+            >
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Nama Kegiatan
+                        </label>
+
+                        <input
+                            type="text"
+                            name="nama"
+                            placeholder="Contoh: Poster Seminar"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Divisi
+                        </label>
+
+                        <select
+                            name="divisi"
+                            required
+                        >
+
+                            {% for division in divisions %}
+
+                            <option value="{{ division }}">
+                                {{ division }}
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Anggota
+                        </label>
+
+                        <select
+                            name="anggota"
+                            required
+                        >
+
+                            {% for member in members %}
+
+                            <option value="{{ member.nama }}">
+
+                                {{ member.nama }}
+                                -
+                                {{ member.divisi }}
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Deadline
+                        </label>
+
+                        <input
+                            type="date"
+                            name="deadline"
+                            required
+                        >
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="form-button">
+
+                    <button type="submit">
+
+                        Tambah Kegiatan
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- =================================================
+             DAFTAR KEGIATAN
+             ================================================= -->
+
+        <div class="box" id="kegiatan">
+
+            {% if user.role == "Member" %}
+
+            <h2>
+                Tugas Saya
+            </h2>
+
+            {% else %}
+
+            <h2>
+                Semua Kegiatan
+            </h2>
+
+            {% endif %}
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <tr>
+
+                        <th>No</th>
+                        <th>Nama Kegiatan</th>
+                        <th>Divisi</th>
+                        <th>Anggota</th>
+                        <th>Deadline</th>
+                        <th>Status</th>
+                        <th>Progres</th>
+
+                    </tr>
+
+
+                    {% if tasks %}
+
+
+                    {% for task in tasks %}
+
+                    <tr>
+
+                        <td>
+                            {{ loop.index }}
+                        </td>
+
+                        <td>
+                            {{ task.get_nama() }}
+                        </td>
+
+                        <td>
+                            {{ task.get_divisi() }}
+                        </td>
+
+                        <td>
+                            {{ task.get_anggota() }}
+                        </td>
+
+                        <td>
+                            {{ task.get_deadline() }}
+                        </td>
+
+                        <td>
+
+                            {% if task.get_status() == "Menunggu" %}
+
+                            <span class="status menunggu">
+                                Menunggu
+                            </span>
+
+                            {% elif task.get_status() == "Dikerjakan" %}
+
+                            <span class="status dikerjakan">
+                                Dikerjakan
+                            </span>
+
+                            {% elif task.get_status() == "Revisi" %}
+
+                            <span class="status revisi">
+                                Revisi
+                            </span>
+
+                            {% else %}
+
+                            <span class="status selesai">
+                                Selesai
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td>
+
+
+                            {% if user.role == "Member" %}
+
+                            <form
+                                action="/update-progres/{{ loop.index0 }}"
+                                method="POST"
+                            >
+
+                                <div class="progress-box">
+
+                                    <input
+                                        type="number"
+                                        name="progres"
+                                        min="0"
+                                        max="100"
+                                        value="{{ task.get_progres() }}"
+                                        required
+                                    >
+
+                                    %
+
+                                    <button type="submit">
+
+                                        Update
+
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+
+                            {% elif user.role == "Coordinator" %}
+
+                            <form
+                                action="/update-status/{{ loop.index0 }}"
+                                method="POST"
+                            >
+
+                                {{ task.get_progres() }}%
+
+                                <br>
+
+                                <select name="status">
+
+                                    <option
+                                        value="Menunggu"
+                                        {% if task.get_status() == "Menunggu" %}
+                                        selected
+                                        {% endif %}
+                                    >
+                                        Menunggu
+                                    </option>
+
+                                    <option
+                                        value="Dikerjakan"
+                                        {% if task.get_status() == "Dikerjakan" %}
+                                        selected
+                                        {% endif %}
+                                    >
+                                        Dikerjakan
+                                    </option>
+
+                                    <option
+                                        value="Revisi"
+                                        {% if task.get_status() == "Revisi" %}
+                                        selected
+                                        {% endif %}
+                                    >
+                                        Revisi
+                                    </option>
+
+                                    <option
+                                        value="Selesai"
+                                        {% if task.get_status() == "Selesai" %}
+                                        selected
+                                        {% endif %}
+                                    >
+                                        Selesai
+                                    </option>
+
+                                </select>
+
+                                <button type="submit">
+                                    Update
+                                </button>
+
+                            </form>
+
+
+                            {% else %}
+
+                            {{ task.get_progres() }}%
+
+                            {% endif %}
+
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+
+                    {% else %}
+
+                    <tr>
+
+                        <td
+                            colspan="7"
+                            style="text-align: center;"
+                        >
+
+                            Belum ada kegiatan.
+
+                        </td>
+
+                    </tr>
+
+                    {% endif %}
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             POLYMORPHISM
+             ================================================= -->
+
+        {% if user.role != "Member" and tasks %}
+
+        <div class="box">
+
+            <h2>
+                Proses Kegiatan
+            </h2>
+
+            {% for task in tasks %}
+
+            <p style="margin-bottom: 10px;">
+
+                <b>
+                    {{ task.__class__.__name__ }}
+                </b>
+
+                →
+
+                {{ task.process_task() }}
+
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+        {% endif %}
+
+
+    </div>
+
+</div>
+
+
+{% endif %}
+
+
+</body>
+
+</html>
